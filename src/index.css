@@ -1,0 +1,132 @@
+@import "tailwindcss";
+
+:root {
+  --bg: #091119;
+  --panel: rgba(12, 20, 29, 0.9);
+  --line: rgba(138, 188, 212, 0.14);
+  --text: #e6f0f5;
+  --muted: #8ea5b1;
+  --cyan: #6ad7ff;
+  --green: #66d7a2;
+  --amber: #ffc56f;
+  --red: #ff7e8e;
+}
+
+* { box-sizing: border-box; }
+html, body, #root { margin: 0; min-height: 100%; }
+body {
+  min-height: 100vh;
+  color: var(--text);
+  font-family: "IBM Plex Sans", "Segoe UI", sans-serif;
+  background:
+    radial-gradient(circle at 15% 10%, rgba(106, 215, 255, 0.12), transparent 24%),
+    linear-gradient(180deg, #071018 0%, #09141d 100%);
+}
+
+.atlas-shell { max-width: 1380px; margin: 0 auto; padding: 18px; }
+.atlas-top, .panel { border: 1px solid var(--line); background: var(--panel); }
+.atlas-top { display: flex; justify-content: space-between; gap: 12px; align-items: center; padding: 14px 16px; }
+.eyebrow, .atlas-top p { margin: 0; color: var(--muted); font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.14em; }
+.atlas-top h1, .panel h2 { margin: 6px 0 0; }
+.atlas-actions { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.chip, .wallet-btn, button, a, input {
+  border: 1px solid var(--line); background: rgba(15, 24, 35, 0.94); color: var(--text); padding: 10px 12px; font: inherit;
+}
+.wallet-btn, button, a { display: inline-flex; align-items: center; gap: 8px; cursor: pointer; }
+.wallet-btn.primary { border: none; color: #05131b; background: linear-gradient(135deg, var(--cyan), #aaeaff); }
+.chip.live { color: var(--green); } .chip.demo { color: var(--amber); }
+.atlas-main { display: grid; gap: 18px; margin-top: 18px; }
+.atlas-tape,
+.atlas-depth { display: grid; gap: 18px; }
+.atlas-tape { grid-template-columns: repeat(4, 1fr); }
+.atlas-tape article,
+.passport-list article {
+  border: 1px solid var(--line);
+  padding: 14px;
+  background: rgba(14, 24, 36, 0.82);
+}
+.atlas-tape span,
+.passport-list span,
+.atlas-footer p {
+  display: block;
+  color: var(--muted);
+  font-size: 0.76rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+.atlas-tape strong,
+.passport-list strong { display: block; margin-top: 6px; }
+.graph-shell { display: grid; grid-template-columns: 1.25fr 0.75fr; gap: 18px; }
+.atlas-grid { display: grid; grid-template-columns: 1fr 1fr 0.85fr; gap: 18px; }
+.atlas-depth { grid-template-columns: 1.05fr 0.95fr; }
+.panel { padding: 18px; }
+.graph-canvas {
+  position: relative; min-height: 460px; margin-top: 14px; border: 1px solid rgba(255,255,255,0.05);
+  background: radial-gradient(circle at center, rgba(255,255,255,0.03), transparent 55%);
+}
+.graph-canvas svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.graph-canvas line { stroke: rgba(138, 188, 212, 0.26); stroke-width: 0.5; }
+.node {
+  position: absolute; transform: translate(-50%, -50%); min-width: 104px;
+  border: 1px solid var(--line); padding: 8px 10px; background: rgba(14, 24, 36, 0.96); text-align: left;
+}
+.node span { display: block; color: var(--muted); font-size: 0.72rem; }
+.node strong { display: block; margin-top: 4px; }
+.node.verified { border-color: rgba(102, 215, 162, 0.36); }
+.node.watch { border-color: rgba(255, 197, 111, 0.36); }
+.node.disputed { border-color: rgba(255, 126, 142, 0.36); }
+.node.active { box-shadow: 0 0 0 1px rgba(106, 215, 255, 0.3); }
+.inspector-card, .mini-kpis article, .ranking-list article, .rule-strip article {
+  border: 1px solid var(--line); padding: 14px; background: rgba(14, 24, 36, 0.82);
+}
+.cluster { display: inline-flex; padding: 6px 10px; border: 1px solid var(--line); font-size: 0.72rem; text-transform: uppercase; }
+.cluster.verified { color: var(--green); }
+.cluster.watch { color: var(--amber); }
+.cluster.disputed { color: var(--red); }
+.inspector-card h3 { margin: 12px 0 8px; font-size: 1.8rem; }
+.inspector-card p, .notice { margin: 0; color: var(--muted); line-height: 1.5; }
+.mini-kpis { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 12px; }
+.mini-kpis span { display: block; color: var(--muted); font-size: 0.76rem; }
+.mini-kpis strong { display: block; margin-top: 6px; }
+.heat-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; margin-top: 14px; }
+.heat-grid div { min-height: 50px; background: rgba(255, 126, 142, 0.8); border: 1px solid rgba(255, 126, 142, 0.18); }
+.timeline-bars { display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; min-height: 180px; align-items: end; margin-top: 14px; }
+.timeline-item { display: grid; gap: 8px; justify-items: center; }
+.timeline-item div { width: 100%; background: linear-gradient(180deg, var(--cyan), rgba(106, 215, 255, 0.14)); border: 1px solid rgba(106, 215, 255, 0.24); }
+.timeline-item span { color: var(--muted); font-size: 0.72rem; }
+.ranking-list, .rule-strip { display: grid; gap: 10px; margin-top: 14px; }
+.ranking-list article { display: flex; justify-content: space-between; gap: 10px; align-items: center; }
+.ranking-list span { display: block; margin-top: 4px; color: var(--muted); font-size: 0.76rem; text-transform: uppercase; }
+.doctrine-panel, .passport-panel, .atlas-footer { display: grid; gap: 14px; }
+.doctrine-list, .passport-list { display: grid; gap: 10px; }
+.doctrine-list article {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 12px;
+  align-items: start;
+  border: 1px solid var(--line);
+  padding: 14px;
+  background: rgba(14, 24, 36, 0.82);
+}
+.doctrine-list strong { display: block; margin-bottom: 6px; }
+.doctrine-list p { margin: 0; color: var(--muted); line-height: 1.5; font-size: 0.86rem; }
+.atlas-footer {
+  border: 1px solid var(--line);
+  background:
+    radial-gradient(circle at 85% 10%, rgba(106, 215, 255, 0.12), transparent 24%),
+    rgba(12, 20, 29, 0.92);
+  padding: 18px;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+}
+.atlas-footer h2 { margin: 6px 0 0; font-size: clamp(1.15rem, 1rem + 0.8vw, 1.75rem); }
+.atlas-footer a { text-decoration: none; }
+.contract-row { display: grid; grid-template-columns: 1fr auto auto auto; gap: 8px; margin-top: 12px; }
+.rule-strip article { display: flex; gap: 10px; align-items: center; }
+.contract-row a { text-decoration: none; }
+@media (max-width: 1180px) { .atlas-tape, .graph-shell, .atlas-grid, .atlas-depth { grid-template-columns: 1fr; } }
+@media (max-width: 820px) {
+  .atlas-top { flex-direction: column; align-items: flex-start; }
+  .mini-kpis, .timeline-bars, .contract-row { grid-template-columns: 1fr; }
+  .atlas-footer { grid-template-columns: 1fr; }
+}
